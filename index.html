@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NOCTURNE — 02:14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Galmuri11';src:url('https://cdn.jsdelivr.net/gh/quiple/galmuri/dist/Galmuri11.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Galmuri9';src:url('https://cdn.jsdelivr.net/gh/quiple/galmuri/dist/Galmuri9.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Galmuri14';src:url('https://cdn.jsdelivr.net/gh/quiple/galmuri/dist/Galmuri14.woff2') format('woff2');font-display:swap}
+
+/* ============== THEMES ============== */
+:root,
+body.theme-lime{
+  --paper:#e7f1cf; --panel:#f5f9e6; --panel-2:#c8d8a4;
+  --ink:#324a1c; --ink-2:#506a30; --hi:#ffffff;
+  --bg-1:#d8edf2; --bg-2:#e7f1cf; --bg-3:#c8dca0;
+
+  --top-1:#e8f6b8; --top-2:#c4e470; --top-3:#9ed14a; --top-4:#7fc234;
+  --top-bd:#4f7a1c; --top-bd-light:#5a8a22; --top-bd-bottom:#c8e078;
+  --top-text:#2c4a14; --top-text-soft:#4e7224; --top-hi:#f8ffd0;
+
+  --pill-bg:#f8ffd6; --pill-bd:#6ea028; --pill-text:#3a5a18; --pill-shade:#c8e078;
+  --sig-fg:#3a5a18; --sig-mute:#7fa340; --moon-fg:#fffbd8;
+
+  --rm-bd:#4e7224; --rm-shadow-1:#b8c890; --rm-shadow-2:#88a44a; --rm-shadow-3:#c8d8a4;
+  --rm-shadow-rgba:50,74,28;
+  --rm-act-1:#a4c474; --rm-act-2:#6e9430; --rm-act-3:#b8d088; --rm-act-glow-rgba:120,180,40;
+
+  --rt-1:#f4ffd0; --rt-2:#d4ec8a; --rt-3:#a8d650; --rt-4:#88c038;
+  --rt-act-1:#fbffd8; --rt-act-2:#c4e870; --rt-act-3:#7fc234; --rt-act-4:#5fa320;
+  --rt-text:#2c4a14; --rt-text-act:#1f3a0c; --rt-hi:#f8ffd0;
+
+  --tbc-1:#fbffe0; --tbc-2:#dceeae;
+  --tbc-h-1:#ffffe8; --tbc-h-2:#e4f5b8;
+  --tbc-p-1:#cce484; --tbc-bd-low:#b8c878;
+
+  --ft-1:#f8ffe2; --ft-2:#dcefb0;
+  --ft-text:#324a1c; --ft-text-2:#506a30;
+  --av-1:#fbffe0; --av-2:#c8e078; --av-text:#2c4a14;
+  --dot-default:#a0b078; --dot-on:#7fc234; --dot-on-rgba:127,194,52; --dot-away:#dba84a;
+
+  --dk-1:#fbffea; --dk-2:#e0eeb4; --dk-bd:#4e7224; --dk-shadow-low:#c8d894;
+  --now-italic:#1f4a5e; --eq:#7fc234;
+
+  --btn-1:#fbffea; --btn-2:#e0eeb4; --btn-bd:#4e7224; --btn-bd-low:#b8c878; --btn-text:#2c4a14;
+  --btn-h-1:#ffffe8; --btn-h-2:#e8f5be; --btn-p-1:#cce484; --btn-p-2:#e0eeb4; --btn-shadow-rgba:50,74,28;
+
+  --pr-1:#e0fa8a; --pr-2:#a8db4a; --pr-3:#7fc234;
+  --pr-bd:#4e7a1c; --pr-bd-light:#f8ffd0; --pr-bd-bottom:#5a8a22;
+  --pr-shadow-line:#c8e078; --pr-glow-rgba:120,180,40;
+  --pr-h-1:#f0ffa0; --pr-h-2:#b8e85a; --pr-h-3:#88c834;
+  --pr-p-1:#88c834; --pr-p-2:#a8db4a; --pr-text:#1f3a0c;
+
+  --noise-rgba:50,74,28;
+}
+
+body.theme-pink{
+  --paper:#ffe6f1; --panel:#fff5fa; --panel-2:#f5c4d8;
+  --ink:#5a1a44; --ink-2:#7a3060; --hi:#ffffff;
+  --bg-1:#ffeef6; --bg-2:#ffd8e8; --bg-3:#f0a4c8;
+  --top-1:#ffe6f1; --top-2:#ffb5d8; --top-3:#ff8ec0; --top-4:#f06aa4;
+  --top-bd:#9c2d6a; --top-bd-light:#b8447e; --top-bd-bottom:#f5b0d0;
+  --top-text:#5a1a44; --top-text-soft:#7a3060; --top-hi:#fff0f6;
+  --pill-bg:#fff0f6; --pill-bd:#c4528a; --pill-text:#5a1a44; --pill-shade:#f5b8d0;
+  --sig-fg:#7a2a58; --sig-mute:#c477a0; --moon-fg:#fff0f6;
+  --rm-bd:#a04074; --rm-shadow-1:#e8b4ce; --rm-shadow-2:#c468a0; --rm-shadow-3:#f5c4d8;
+  --rm-shadow-rgba:90,26,68; --rm-act-1:#dca4c0; --rm-act-2:#a04472; --rm-act-3:#e8c4d4; --rm-act-glow-rgba:240,106,164;
+  --rt-1:#fff0f6; --rt-2:#ffc8de; --rt-3:#ff9cc0; --rt-4:#e574a4;
+  --rt-act-1:#fff0f8; --rt-act-2:#ffaad0; --rt-act-3:#f06aa4; --rt-act-4:#c43d7a;
+  --rt-text:#5a1a44; --rt-text-act:#3e0f30; --rt-hi:#fff0f6;
+  --tbc-1:#fff8fb; --tbc-2:#f4c8de; --tbc-h-1:#fff8fc; --tbc-h-2:#ffd4e6; --tbc-p-1:#e8a4c4; --tbc-bd-low:#d098b4;
+  --ft-1:#fff5f9; --ft-2:#fad4e4; --ft-text:#5a1a44; --ft-text-2:#7a3060;
+  --av-1:#fff8fb; --av-2:#f5b8d0; --av-text:#5a1a44;
+  --dot-default:#c498b0; --dot-on:#f06aa4; --dot-on-rgba:240,106,164; --dot-away:#dba84a;
+  --dk-1:#fff5f9; --dk-2:#f4d8e4; --dk-bd:#a04074; --dk-shadow-low:#e0b0c8;
+  --now-italic:#7a3060; --eq:#f06aa4;
+  --btn-1:#fff8fb; --btn-2:#f4d8e4; --btn-bd:#a04074; --btn-bd-low:#d098b4; --btn-text:#5a1a44;
+  --btn-h-1:#fff8fc; --btn-h-2:#ffd4e6; --btn-p-1:#e8a4c4; --btn-p-2:#f4d8e4; --btn-shadow-rgba:90,26,68;
+  --pr-1:#ffc4dc; --pr-2:#ff8ec0; --pr-3:#e85ea0;
+  --pr-bd:#a8336e; --pr-bd-light:#fff0f6; --pr-bd-bottom:#b8447e;
+  --pr-shadow-line:#f5b0d0; --pr-glow-rgba:232,94,160;
+  --pr-h-1:#ffd0e4; --pr-h-2:#ffa0cc; --pr-h-3:#f070ac;
+  --pr-p-1:#e85ea0; --pr-p-2:#ff8ec0; --pr-text:#3e0f30;
+  --noise-rgba:90,26,68;
+}
+
+body.theme-yellow{
+  --paper:#fff7d4; --panel:#fffceb; --panel-2:#f4d878;
+  --ink:#4a3608; --ink-2:#6e5418; --hi:#ffffff;
+  --bg-1:#fffce0; --bg-2:#fff2ad; --bg-3:#f4d878;
+  --top-1:#fff8b0; --top-2:#ffec64; --top-3:#fcd420; --top-4:#dca800;
+  --top-bd:#7c5a08; --top-bd-light:#9a7610; --top-bd-bottom:#f5dc60;
+  --top-text:#4a3608; --top-text-soft:#6e5418; --top-hi:#fff8b0;
+  --pill-bg:#fffbe0; --pill-bd:#9a7610; --pill-text:#4a3608; --pill-shade:#f5dc60;
+  --sig-fg:#5a4408; --sig-mute:#a08828; --moon-fg:#fffce0;
+  --rm-bd:#9a7610; --rm-shadow-1:#e6cc88; --rm-shadow-2:#a88824; --rm-shadow-3:#e8d090;
+  --rm-shadow-rgba:74,54,8; --rm-act-1:#c8a830; --rm-act-2:#7e5e10; --rm-act-3:#dcc060; --rm-act-glow-rgba:252,212,32;
+  --rt-1:#fff8b0; --rt-2:#ffec64; --rt-3:#fcd420; --rt-4:#dca800;
+  --rt-act-1:#fff5a0; --rt-act-2:#ffe040; --rt-act-3:#f0c000; --rt-act-4:#a87800;
+  --rt-text:#4a3608; --rt-text-act:#2e1f00; --rt-hi:#fff8b0;
+  --tbc-1:#fffae0; --tbc-2:#f4dc7c; --tbc-h-1:#fffaf0; --tbc-h-2:#fff088; --tbc-p-1:#dab838; --tbc-bd-low:#c8a838;
+  --ft-1:#fffced; --ft-2:#f5e088; --ft-text:#4a3608; --ft-text-2:#6e5418;
+  --av-1:#fff8c8; --av-2:#f4d05c; --av-text:#4a3608;
+  --dot-default:#c0a458; --dot-on:#f0bc00; --dot-on-rgba:240,188,0; --dot-away:#dba84a;
+  --dk-1:#fffced; --dk-2:#f5e088; --dk-bd:#9a7610; --dk-shadow-low:#d8b840;
+  --now-italic:#7e5e10; --eq:#f0bc00;
+  --btn-1:#fffced; --btn-2:#f5e088; --btn-bd:#9a7610; --btn-bd-low:#c8a838; --btn-text:#4a3608;
+  --btn-h-1:#fffaf0; --btn-h-2:#fff088; --btn-p-1:#dab838; --btn-p-2:#f5e088; --btn-shadow-rgba:74,54,8;
+  --pr-1:#fff088; --pr-2:#fcd420; --pr-3:#dca800;
+  --pr-bd:#7c5a08; --pr-bd-light:#fff5a0; --pr-bd-bottom:#9a7610;
+  --pr-shadow-line:#f5dc60; --pr-glow-rgba:252,212,32;
+  --pr-h-1:#fff8a0; --pr-h-2:#ffdc40; --pr-h-3:#e8b400;
+  --pr-p-1:#dca800; --pr-p-2:#f4c800; --pr-text:#2e1f00;
+  --noise-rgba:74,54,8;
+}
+
+body.theme-gray{
+  --paper:#dcdce0; --panel:#f0f0f4; --panel-2:#bcbcc0;
+  --ink:#1c1c20; --ink-2:#3a3a3e; --hi:#ffffff;
+  --bg-1:#f6f6f9; --bg-2:#dcdce0; --bg-3:#b0b0b6;
+  --top-1:#f6f6f9; --top-2:#d8d8de; --top-3:#a8a8ae; --top-4:#88888e;
+  --top-bd:#404048; --top-bd-light:#5a5a62; --top-bd-bottom:#c8c8ce;
+  --top-text:#1c1c20; --top-text-soft:#404048; --top-hi:#ffffff;
+  --pill-bg:#fafafd; --pill-bd:#5a5a62; --pill-text:#1c1c20; --pill-shade:#c8c8ce;
+  --sig-fg:#2a2a30; --sig-mute:#7c7c84; --moon-fg:#ffffff;
+  --rm-bd:#5a5a62; --rm-shadow-1:#b8b8be; --rm-shadow-2:#7a7a82; --rm-shadow-3:#c8c8ce;
+  --rm-shadow-rgba:28,28,32; --rm-act-1:#a4a4ac; --rm-act-2:#5a5a62; --rm-act-3:#b8b8be; --rm-act-glow-rgba:120,120,128;
+  --rt-1:#fafafd; --rt-2:#d8d8de; --rt-3:#a8a8ae; --rt-4:#88888e;
+  --rt-act-1:#fafafd; --rt-act-2:#c8c8ce; --rt-act-3:#7c7c84; --rt-act-4:#4a4a52;
+  --rt-text:#1c1c20; --rt-text-act:#0a0a0c; --rt-hi:#ffffff;
+  --tbc-1:#fafafd; --tbc-2:#d8d8de; --tbc-h-1:#ffffff; --tbc-h-2:#e4e4ea; --tbc-p-1:#b8b8be; --tbc-bd-low:#a8a8ae;
+  --ft-1:#fafafd; --ft-2:#d8d8de; --ft-text:#1c1c20; --ft-text-2:#3a3a3e;
+  --av-1:#fafafd; --av-2:#c8c8ce; --av-text:#1c1c20;
+  --dot-default:#9c9ca1; --dot-on:#5a5a62; --dot-on-rgba:90,90,98; --dot-away:#9c9ca1;
+  --dk-1:#fafafd; --dk-2:#dcdce0; --dk-bd:#5a5a62; --dk-shadow-low:#bcbcc0;
+  --now-italic:#3a3a3e; --eq:#3a3a3e;
+  --btn-1:#fafafd; --btn-2:#dcdce0; --btn-bd:#5a5a62; --btn-bd-low:#a8a8ae; --btn-text:#1c1c20;
+  --btn-h-1:#ffffff; --btn-h-2:#e4e4ea; --btn-p-1:#b8b8be; --btn-p-2:#dcdce0; --btn-shadow-rgba:28,28,32;
+  --pr-1:#e4e4ea; --pr-2:#a8a8ae; --pr-3:#7c7c84;
+  --pr-bd:#3a3a3e; --pr-bd-light:#ffffff; --pr-bd-bottom:#5a5a62;
+  --pr-shadow-line:#c8c8ce; --pr-glow-rgba:90,90,98;
+  --pr-h-1:#f0f0f4; --pr-h-2:#b8b8be; --pr-h-3:#888892;
+  --pr-p-1:#7c7c84; --pr-p-2:#a8a8ae; --pr-text:#0a0a0c;
+  --noise-rgba:28,28,32;
+}
+
+body.theme-eco{
+  --paper:#1a2e1c; --panel:#2a3e2c; --panel-2:#1c2e1e;
+  --ink:#d8e8d0; --ink-2:#b8d0a8; --hi:#ffffff;
+  --bg-1:#1a2e1c; --bg-2:#142618; --bg-3:#0e1e10;
+  --top-1:#2a4a2c; --top-2:#3a5a3c; --top-3:#2a4a2c; --top-4:#1e3a1e;
+  --top-bd:#1a2e1c; --top-bd-light:#2a4a2c; --top-bd-bottom:#3a5a3c;
+  --top-text:#d8e8d0; --top-text-soft:#b8d0a8; --top-hi:#ffffff;
+  --pill-bg:#2a4a2c; --pill-bd:#5a8a5c; --pill-text:#d8e8d0; --pill-shade:#3a5a3c;
+  --sig-fg:#b8d0a8; --sig-mute:#5a8a5c; --moon-fg:#d8e8d0;
+  --rm-bd:#5a8a5c; --rm-shadow-1:#3a5a3c; --rm-shadow-2:#2a4a2c; --rm-shadow-3:#1c2e1e;
+  --rm-shadow-rgba:20,38,24; --rm-act-1:#5a8a5c; --rm-act-2:#3a5a3c; --rm-act-3:#4a7a4c; --rm-act-glow-rgba:90,138,92;
+  --rt-1:#3a5a3c; --rt-2:#2a4a2c; --rt-3:#4a7a4c; --rt-4:#5a8a5c;
+  --rt-act-1:#4a7a4c; --rt-act-2:#5a8a5c; --rt-act-3:#6aaa6c; --rt-act-4:#7aba7c;
+  --rt-text:#d8e8d0; --rt-text-act:#ffffff; --rt-hi:#ffffff;
+  --tbc-1:#3a5a3c; --tbc-2:#2a4a2c; --tbc-h-1:#4a7a4c; --tbc-h-2:#3a5a3c; --tbc-p-1:#2a4a2c; --tbc-bd-low:#3a5a3c;
+  --ft-1:#2a4a2c; --ft-2:#1e3a1e; --ft-text:#d8e8d0; --ft-text-2:#b8d0a8;
+  --av-1:#3a5a3c; --av-2:#5a8a5c; --av-text:#d8e8d0;
+  --dot-default:#5a8a5c; --dot-on:#7aba7c; --dot-on-rgba:122,186,124; --dot-away:#9a9a5c;
+  --dk-1:#2a4a2c; --dk-2:#1e3a1e; --dk-bd:#5a8a5c; --dk-shadow-low:#3a5a3c;
+  --now-italic:#b8d0a8; --eq:#7aba7c;
+  --btn-1:#2a4a2c; --btn-2:#1e3a1e; --btn-bd:#5a8a5c; --btn-bd-low:#3a5a3c; --btn-text:#d8e8d0;
+  --btn-h-1:#3a5a3c; --btn-h-2:#2a4a2c; --btn-p-1:#3a5a3c; --btn-p-2:#1e3a1e; --btn-shadow-rgba:20,38,24;
+  --pr-1:#4a7a4c; --pr-2:#5a8a5c; --pr-3:#6aaa6c;
+  --pr-bd:#5a8a5c; --pr-bd-light:#7aba7c; --pr-bd-bottom:#3a5a3c;
+  --pr-shadow-line:#3a5a3c; --pr-glow-rgba:90,138,92;
+  --pr-h-1:#5a8a5c; --pr-h-2:#6aaa6c; --pr-h-3:#7aba7c;
+  --pr-p-1:#5a8a5c; --pr-p-2:#6aaa6c; --pr-text:#ffffff;
+  --noise-rgba:20,38,24;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%}
+html{image-rendering:pixelated}
+body{
+  font-family:'Galmuri11','VT323',monospace;
+  font-size:11px;line-height:1.5;color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--noise-rgba),.04) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 110% 80% at 50% -10%, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+  overflow:hidden;
+  -webkit-font-smoothing:none;
+  text-rendering:geometricPrecision;
+  user-select:none;
+}
+/* CRT noise + scanlines */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.18;mix-blend-mode:multiply;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:201;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px);
+  mix-blend-mode:multiply;
+}
+.crt-vignette{position:fixed;inset:0;pointer-events:none;z-index:202;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.18) 100%)}
+
+/* ============= STAGE ============= */
+.stage{
+  position:relative;
+  height:100vh;height:100dvh;width:100vw;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  z-index:1;
+  overflow:hidden;
+}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px clamp(10px,1.4vw,16px);
+  background:
+    linear-gradient(180deg, var(--top-1) 0%, var(--top-2) 35%, var(--top-3) 65%, var(--top-4) 100%);
+  border-bottom:2px solid var(--top-bd);
+  box-shadow:inset 0 1px 0 var(--top-hi), inset 0 -1px 0 var(--top-bd-light), 0 2px 0 var(--top-bd-bottom);
+  color:var(--top-text);
+  flex-wrap:wrap;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .signal{display:inline-flex;gap:1px;align-items:end;height:11px}
+.brand .signal i{display:block;width:2px;background:var(--sig-fg)}
+.brand .signal i:nth-child(1){height:3px}
+.brand .signal i:nth-child(2){height:5px}
+.brand .signal i:nth-child(3){height:7px}
+.brand .signal i:nth-child(4){height:9px}
+.brand .signal i:nth-child(5){height:11px;background:var(--sig-mute)}
+.brand h1{
+  font-family:'Galmuri14','Press Start 2P',monospace;
+  font-size:clamp(12px,1.4vw,15px);letter-spacing:.18em;font-weight:400;
+  white-space:nowrap;
+  color:var(--top-text);
+  text-shadow:0 1px 0 var(--top-hi);
+}
+.brand .moon{font-size:13px;color:var(--moon-fg);text-shadow:0 1px 0 var(--top-bd-light);animation:blink 4s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.brand .sub{
+  font-family:'Galmuri9',monospace;font-size:10px;letter-spacing:.16em;
+  color:var(--top-text-soft);margin-left:8px;text-transform:uppercase;white-space:nowrap;
+}
+
+.topbar .meta{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Galmuri9','VT323',monospace;font-size:10px;color:var(--sig-fg);
+  letter-spacing:.06em;flex-wrap:wrap;text-transform:uppercase;
+}
+.meta .pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:2px 7px;border-radius:8px;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-bd);
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--pill-shade);
+  color:var(--pill-text);
+  white-space:nowrap;
+}
+.meta .pill .live{
+  width:6px;height:6px;border-radius:50%;background:var(--dot-on);
+  box-shadow:0 0 4px rgba(var(--dot-on-rgba),.53), inset 0 1px 0 var(--top-hi);
+  animation:caret 1s steps(2) infinite;
+}
+@keyframes caret{50%{opacity:.4}}
+.meta .pill.clock{background:var(--sky);border-color:var(--sky-d);color:var(--now-italic);box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--sky-d)}
+/* tiny pixel icons in top-right */
+.sysicons{display:flex;gap:6px;align-items:center}
+.sysicons .ico{width:18px;height:14px;display:inline-grid;place-items:center;background:var(--tbc-1);border:1px solid var(--pill-bd);border-radius:3px;box-shadow:inset 0 1px 0 var(--hi)}
+.sysicons .ico svg{image-rendering:pixelated}
+.sysicons .battery{
+  display:inline-flex;align-items:center;gap:1px;border:1px solid var(--rm-bd);padding:1px;height:11px;position:relative;background:var(--tbc-1);border-radius:2px;
+}
+.sysicons .battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:5px;background:var(--rm-bd)}
+.sysicons .battery i{display:block;width:2px;height:5px;background:var(--dot-on);margin:0 1px 0 0}
+
+/* ---------- ROOM GRID ---------- */
+.grid{
+  position:relative;
+  margin:clamp(6px,.8vh,10px) clamp(10px,1.4vw,16px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:clamp(6px,.8vw,10px);
+  z-index:2;
+  min-height:0;
+}
+
+/* ---------- ROOM = pixel desktop window ---------- */
+.room{
+  position:relative;
+  display:flex;flex-direction:column;
+  background:var(--panel);
+  border:1px solid var(--rm-bd);
+  border-radius:8px;
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--rm-shadow-1),
+    inset 2px 2px 0 var(--panel),
+    inset -2px -2px 0 var(--rm-shadow-2),
+    0 2px 0 var(--rm-shadow-3),
+    0 4px 10px -2px rgba(var(--rm-shadow-rgba),.18);
+  min-height:0;min-width:0;overflow:hidden;
+  cursor:pointer;
+  transition:filter .2s steps(3),box-shadow .25s ease;
+}
+.room:hover{filter:brightness(1.04)}
+.room:active{filter:brightness(.96)}
+
+/* window title bar */
+.room .tb{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 5px 4px 8px;
+  background:
+    linear-gradient(180deg, var(--rt-1) 0%, var(--rt-2) 30%, var(--rt-3) 70%, var(--rt-4) 100%);
+  color:var(--rt-text);
+  font-family:'Galmuri11','Press Start 2P',monospace;
+  font-size:11px;letter-spacing:.14em;
+  border-bottom:1px solid var(--rm-bd);
+  text-shadow:0 1px 0 var(--rt-hi);
+  box-shadow:inset 0 1px 0 var(--hi);
+  flex:none;
+}
+.room.active .tb{
+  background:
+    linear-gradient(180deg, var(--rt-act-1) 0%, var(--rt-act-2) 30%, var(--rt-act-3) 70%, var(--rt-act-4) 100%);
+  color:var(--rt-text-act);
+}
+.room.active{
+  box-shadow:
+    inset 1px 1px 0 var(--hi),
+    inset -1px -1px 0 var(--rm-act-1),
+    inset 2px 2px 0 var(--panel),
+    inset -2px -2px 0 var(--rm-act-2),
+    0 2px 0 var(--rm-act-3),
+    0 6px 18px -3px rgba(var(--rm-act-glow-rgba),.45);
+}
+.room .tb .name{display:flex;align-items:center;gap:6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .tb .ctrls{display:flex;gap:2px;flex:none}
+.room .tb .ctrls button{
+  width:15px;height:13px;
+  background:linear-gradient(180deg,var(--tbc-1) 0%,var(--tbc-2) 100%);
+  border:1px solid var(--rm-bd);border-radius:3px;
+  display:inline-grid;place-items:center;cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--tbc-bd-low);
+  font-family:'Galmuri9','VT323',monospace;font-size:10px;line-height:1;
+  padding:0;color:var(--rt-text);
+}
+.room .tb .ctrls button:hover{background:linear-gradient(180deg,var(--tbc-h-1) 0%,var(--tbc-h-2) 100%)}
+.room .tb .ctrls button:active{box-shadow:inset 0 1px 0 var(--tbc-bd-low), inset 0 -1px 0 var(--hi);background:linear-gradient(180deg,var(--tbc-p-1) 0%,var(--tbc-2) 100%)}
+
+/* the big pixel scene area */
+.room .scene{
+  position:relative;
+  flex:1 1 auto;min-height:0;
+  background:#1c2418;
+  border-top:1px solid #1f3a0c;
+  border-bottom:1px solid var(--rm-bd);
+  box-shadow:inset 0 1px 0 #4e6a32;
+  overflow:hidden;
+}
+.room .scene svg.pix{
+  position:absolute;inset:0;width:100%;height:100%;
+  image-rendering:pixelated;display:block;
+}
+.room .scene .media{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
+}
+.room .scene .media.show{display:block}
+/* CRT scanlines on top of every scene */
+.room .scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0,20,0,.5) 100%);
+  mix-blend-mode:multiply;
+}
+
+/* status footer = LCD strip */
+.room .footer{
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:8px;
+  padding:5px 9px;
+  background:linear-gradient(180deg, var(--ft-1) 0%, var(--ft-2) 100%);
+  border-top:1px solid var(--rm-bd);
+  box-shadow:inset 0 1px 0 var(--hi);
+  font-family:'Galmuri9','VT323',monospace;font-size:10px;letter-spacing:.08em;
+  color:var(--ft-text);text-transform:uppercase;flex:none;
+}
+.room .footer .who{
+  display:flex;align-items:center;gap:6px;
+  font-family:'Galmuri11',monospace;font-size:11px;letter-spacing:.04em;text-transform:none;
+  color:var(--ft-text);
+}
+.room .footer .av{
+  width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(180deg,var(--av-1) 0%,var(--av-2) 100%);
+  border:1px solid var(--rm-bd);
+  display:inline-grid;place-items:center;
+  box-shadow:inset 0 1px 0 var(--hi), 0 1px 0 rgba(var(--rm-shadow-rgba),.18);
+  font-family:'Galmuri9',monospace;font-size:9px;color:var(--av-text);
+}
+.room .footer .st{display:flex;align-items:center;gap:5px;color:var(--ft-text-2)}
+.st .dot{width:7px;height:7px;border-radius:50%;background:var(--dot-default);display:inline-block;box-shadow:inset 0 1px 0 var(--hi)}
+.st .dot.on{background:var(--dot-on);box-shadow:0 0 4px rgba(var(--dot-on-rgba),.53),inset 0 1px 0 var(--top-hi)}
+.st .dot.away{background:var(--dot-away);box-shadow:0 0 3px rgba(219,168,74,.4),inset 0 1px 0 #ffe0a0}
+.room .footer .timer{font-family:'Galmuri9',monospace;font-size:10px;color:var(--ft-text)}
+
+/* ---------- BOTTOM BAR ---------- */
+.bottombar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px clamp(10px,1.4vw,16px);
+  background:linear-gradient(180deg, var(--dk-1) 0%, var(--dk-2) 100%);
+  border-top:2px solid var(--dk-bd);
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--dk-shadow-low);
+  flex-wrap:wrap;
+}
+.now{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Galmuri9','VT323',monospace;font-size:10px;color:var(--ft-text-2);
+  letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.now b{font-family:'Galmuri11',monospace;font-size:11px;color:var(--ft-text);letter-spacing:.04em;text-transform:none;font-weight:400}
+.now i{font-style:normal;color:var(--now-italic)}
+.eq{display:inline-flex;align-items:end;gap:1px;height:10px}
+.eq i{display:block;width:2px;background:var(--eq);animation:eq 1.4s steps(4) infinite}
+.eq i:nth-child(1){height:30%;animation-delay:0s}
+.eq i:nth-child(2){height:60%;animation-delay:.15s}
+.eq i:nth-child(3){height:90%;animation-delay:.3s}
+.eq i:nth-child(4){height:50%;animation-delay:.45s}
+.eq i:nth-child(5){height:75%;animation-delay:.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+.controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.btn{
+  font-family:'Galmuri11','VT323',monospace;
+  font-size:11px;color:var(--btn-text);
+  background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%);
+  border:1px solid var(--btn-bd);border-radius:6px;
+  padding:5px 11px;cursor:pointer;
+  box-shadow:
+    inset 0 1px 0 var(--hi),
+    inset 0 -1px 0 var(--btn-bd-low),
+    0 1px 0 rgba(var(--btn-shadow-rgba),.18);
+  letter-spacing:.04em;
+  display:inline-flex;align-items:center;gap:6px;line-height:1;
+  text-shadow:0 1px 0 var(--hi);
+  transition:filter .15s ease;
+}
+.btn:hover{background:linear-gradient(180deg, var(--btn-h-1) 0%, var(--btn-h-2) 100%)}
+.btn:active{
+  box-shadow:
+    inset 0 1px 0 var(--btn-bd-low),
+    inset 0 -1px 0 var(--hi),
+    0 0 0 rgba(0,0,0,0);
+  background:linear-gradient(180deg, var(--btn-p-1) 0%, var(--btn-p-2) 100%);
+  transform:translateY(1px);
+}
+.btn svg{width:11px;height:9px;image-rendering:pixelated}
+.btn.primary{
+  color:var(--pr-text);
+  background:linear-gradient(180deg, var(--pr-1) 0%, var(--pr-2) 50%, var(--pr-3) 100%);
+  border:1px solid var(--pr-bd);
+  box-shadow:
+    inset 0 1px 0 var(--pr-bd-light),
+    inset 0 -1px 0 var(--pr-bd-bottom),
+    0 2px 0 var(--pr-shadow-line),
+    0 4px 8px -2px rgba(var(--pr-glow-rgba),.4);
+  text-shadow:0 1px 0 var(--pr-bd-light);
+}
+.btn.primary:hover{background:linear-gradient(180deg, var(--pr-h-1) 0%, var(--pr-h-2) 50%, var(--pr-h-3) 100%)}
+.btn.primary:active{
+  background:linear-gradient(180deg, var(--pr-p-1) 0%, var(--pr-p-2) 100%);
+  box-shadow:inset 0 1px 0 var(--pr-bd-bottom), inset 0 -1px 0 var(--pr-bd-light);
+  transform:translateY(1px);
+}
+
+/* ---------- camera ---------- */
+.cam-wrap{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#1a2010}
+.cam-wrap video{
+  width:100%;height:100%;object-fit:cover;
+  transform:scaleX(-1);
+  filter:saturate(.9) contrast(1.08) brightness(.96);
+  display:block;opacity:0;transition:opacity .4s steps(4);
+}
+.cam-wrap.live video{opacity:1}
+.cam-prompt{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at center, #2a3a1c 0%, #14180e 100%);
+  color:#d8eaa0;
+  padding:14px;text-align:center;
+  transition:opacity .3s steps(3);
+}
+.cam-wrap.live .cam-prompt{opacity:0;pointer-events:none}
+.cam-prompt .nosig{
+  font-family:'Galmuri14','Press Start 2P',monospace;
+  font-size:14px;letter-spacing:.22em;color:#d8eaa0;
+  border:1px solid #88b048;padding:4px 10px;
+  background:rgba(20,30,10,.5);
+  text-shadow:0 0 6px #88b04866;
+  animation:blink 1.6s steps(2) infinite;
+}
+.cam-prompt .sub{font-family:'Galmuri11',monospace;font-size:11px;color:#a8c474;max-width:240px;line-height:1.6}
+.cam-prompt .btn{margin-top:2px}
+.cam-error{
+  position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  background:#fbffe0;border:1px solid #4e7224;border-radius:6px;padding:5px 10px;
+  font-family:'Galmuri9',monospace;font-size:10px;color:#324a1c;
+  display:none;z-index:5;
+  box-shadow:inset 0 1px 0 #ffffff, 0 4px 10px -2px rgba(50,74,28,.3);
+}
+.cam-error.show{display:block;animation:blink 1s steps(2) 4}
+.rec{
+  position:absolute;top:7px;left:7px;
+  display:flex;align-items:center;gap:4px;z-index:6;
+  background:linear-gradient(180deg,#fbffe0 0%,#c8e078 100%);
+  border:1px solid #4e7224;border-radius:6px;
+  padding:2px 6px;
+  font-family:'Galmuri9',monospace;font-size:9px;color:#2c4a14;letter-spacing:.16em;
+  box-shadow:inset 0 1px 0 #ffffff, 0 1px 0 rgba(50,74,28,.18);
+  display:none;
+}
+.cam-wrap.live .rec{display:flex}
+.rec .d{width:6px;height:6px;border-radius:50%;background:#7fc234;box-shadow:0 0 4px #7fc234aa,inset 0 1px 0 #d4f08a;animation:caret 1s steps(2) infinite}
+
+/* ---------- theme toggle row ---------- */
+.theme-row{
+  display:flex;align-items:center;gap:4px;
+  padding:4px 8px;
+  background:linear-gradient(180deg, var(--dk-1) 0%, var(--dk-2) 100%);
+  border-top:1px solid var(--dk-bd);
+  box-shadow:inset 0 1px 0 var(--hi);
+  flex-wrap:wrap;
+}
+.theme-row .lbl{
+  font-family:'Galmuri9',monospace;font-size:9px;letter-spacing:.12em;
+  color:var(--ft-text-2);text-transform:uppercase;margin-right:4px;
+}
+.tbtn{
+  width:20px;height:14px;border-radius:4px;border:1px solid var(--rm-bd);
+  cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 1px 0 rgba(0,0,0,.1);
+  position:relative;
+}
+.tbtn::after{content:"";position:absolute;inset:-2px;border:2px solid transparent;border-radius:5px;transition:border-color .15s}
+.tbtn.on::after{border-color:var(--dot-on)}
+.tbtn.lime{background:linear-gradient(180deg,#e0fa8a,#7fc234)}
+.tbtn.pink{background:linear-gradient(180deg,#ffc4dc,#f06aa4)}
+.tbtn.yellow{background:linear-gradient(180deg,#fff088,#fcd420)}
+.tbtn.gray{background:linear-gradient(180deg,#e4e4ea,#7c7c84)}
+.tbtn.eco{background:linear-gradient(180deg,#4a7a4c,#1a2e1c)}
+
+/* ---------- file upload overlay ---------- */
+.upload-btn{
+  position:absolute;top:4px;right:4px;z-index:10;
+  width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(180deg,var(--tbc-1) 0%,var(--tbc-2) 100%);
+  border:1px solid var(--rm-bd);
+  box-shadow:inset 0 1px 0 var(--hi), 0 1px 2px rgba(0,0,0,.2);
+  display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;
+  font-family:'Galmuri9',monospace;font-size:11px;color:var(--rt-text);line-height:1;
+}
+.room .scene:hover .upload-btn{opacity:1}
+.upload-btn input{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:780px){
+  .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .brand .sub{display:none}
+}
+@media (max-width:520px){
+  .topbar .meta .pill:not(.clock){display:none}
+  .now{display:none}
+  .sysicons{display:none}
+}
+@media (max-height:520px){
+  .topbar{padding:4px 10px}
+  .bottombar{padding:4px 10px}
+}
+</style>
+</head>
+<body class="theme-lime">
+
+<div class="crt-vignette"></div>
+
+<div class="stage">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <h1>NOCTURNE</h1>
+      <span class="moon" aria-hidden="true">☾</span>
+      <span class="sub">SESSION · 04 · 표류</span>
+    </div>
+    <div class="meta">
+      <span class="pill"><span class="live"></span>4명 접속</span>
+      <span class="pill clock" id="clock">02:14 · 화</span>
+      <span class="pill">로파이 · 부슬비</span>
+      <span class="sysicons" aria-hidden="true">
+        <span class="ico"><svg width="14" height="9" viewBox="0 0 14 9" shape-rendering="crispEdges"><path fill="#2c4a14" d="M0 0h14v1H0zM0 8h14v1H0zM0 0h1v9H0zM13 0h1v9h-1zM1 1h12v1H1zM2 2h10v1H2zM3 3h8v1H3zM4 4h6v1H4zM5 5h4v1H5z"/></svg></span>
+        <span class="battery"><i></i><i></i><i></i><i style="background:#c8e078"></i></span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ROOM GRID -->
+  <main class="grid">
+
+    <!-- ROOM 1 · MOCHI -->
+    <section class="room active" data-room="mochi">
+      <div class="tb">
+        <div class="name">_ MOCHI'S ROOM</div>
+        <div class="ctrls"><button title="최소화">_</button><button title="닫기">✕</button></div>
+      </div>
+      <div class="scene">
+        <svg class="pix" viewBox="0 0 200 140" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="80" fill="#52525a"/>
+          <rect y="80" width="200" height="60" fill="#2c2c34"/>
+          <rect y="78" width="200" height="2" fill="#1c1c20"/>
+          <rect y="100" width="200" height="1" fill="#26262a"/>
+          <rect y="120" width="200" height="1" fill="#26262a"/>
+          <rect x="130" y="14" width="56" height="48" fill="#1c1c20"/>
+          <rect x="130" y="14" width="56" height="2" fill="#f4ffd4"/>
+          <rect x="130" y="60" width="56" height="2" fill="#f4ffd4"/>
+          <rect x="130" y="14" width="2" height="48" fill="#f4ffd4"/>
+          <rect x="184" y="14" width="2" height="48" fill="#f4ffd4"/>
+          <rect x="156" y="14" width="2" height="48" fill="#f4ffd4"/>
+          <rect x="130" y="36" width="56" height="2" fill="#f4ffd4"/>
+          <rect x="172" y="20" width="6" height="2" fill="#f4ffd4"/>
+          <rect x="170" y="22" width="10" height="2" fill="#f4ffd4"/>
+          <rect x="170" y="24" width="10" height="2" fill="#f4ffd4"/>
+          <rect x="172" y="26" width="6" height="2" fill="#f4ffd4"/>
+          <rect x="174" y="22" width="4" height="2" fill="#2c2c34"/>
+          <rect x="138" y="20" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="148" y="26" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="166" y="40" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="142" y="46" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="130" y="56" width="56" height="6" fill="#0e0e14"/>
+          <rect x="138" y="52" width="6" height="4" fill="#0e0e14"/>
+          <rect x="150" y="48" width="4" height="8" fill="#0e0e14"/>
+          <rect x="162" y="50" width="6" height="6" fill="#0e0e14"/>
+          <rect x="174" y="46" width="4" height="10" fill="#0e0e14"/>
+          <rect x="142" y="54" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="158" y="50" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="170" y="52" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="14" y="20" width="24" height="18" fill="#1c1c20"/>
+          <rect x="16" y="22" width="20" height="14" fill="#4e4e54"/>
+          <rect x="20" y="30" width="4" height="6" fill="#a0c870"/>
+          <rect x="26" y="26" width="6" height="10" fill="#a0c870"/>
+          <rect x="44" y="36" width="56" height="3" fill="#a0a888"/>
+          <rect x="46" y="26" width="6" height="10" fill="#f4ffd4"/>
+          <rect x="54" y="22" width="6" height="14" fill="#a8d4e8"/>
+          <rect x="62" y="24" width="6" height="12" fill="#f4ffd4"/>
+          <rect x="70" y="20" width="6" height="16" fill="#a0c870"/>
+          <rect x="78" y="26" width="6" height="10" fill="#c8d09a"/>
+          <rect x="92" y="24" width="6" height="12" fill="#fffce4"/>
+          <rect x="93" y="22" width="4" height="2" fill="#fffce4"/>
+          <rect x="86" y="20" width="18" height="22" fill="#fffce4" opacity=".10"/>
+          <rect x="10" y="80" width="80" height="6" fill="#1c1c20"/>
+          <rect x="10" y="86" width="80" height="20" fill="#4e4e54"/>
+          <rect x="14" y="78" width="22" height="8" fill="#fffce4"/>
+          <rect x="36" y="78" width="50" height="2" fill="#fffce4"/>
+          <rect x="36" y="82" width="50" height="22" fill="#a0a888"/>
+          <rect x="42" y="86" width="2" height="2" fill="#c8d09a"/>
+          <rect x="50" y="92" width="2" height="2" fill="#c8d09a"/>
+          <rect x="58" y="86" width="2" height="2" fill="#c8d09a"/>
+          <rect x="66" y="92" width="2" height="2" fill="#c8d09a"/>
+          <rect x="74" y="86" width="2" height="2" fill="#c8d09a"/>
+          <rect x="20" y="76" width="14" height="6" fill="#f4ffd4"/>
+          <rect x="22" y="74" width="3" height="2" fill="#f4ffd4"/>
+          <rect x="29" y="74" width="3" height="2" fill="#f4ffd4"/>
+          <rect x="24" y="78" width="1" height="1" fill="#1c1c20"/>
+          <rect x="29" y="78" width="1" height="1" fill="#1c1c20"/>
+          <g font-family="Galmuri11" font-size="9" fill="#f4ffd4">
+            <text x="40" y="74">쿨</text>
+            <text x="46" y="68">쿨</text>
+          </g>
+          <rect x="100" y="86" width="24" height="20" fill="#36363c"/>
+          <rect x="100" y="86" width="24" height="2" fill="#4e4e54"/>
+          <rect x="108" y="68" width="2" height="18" fill="#1c1c20"/>
+          <rect x="104" y="64" width="10" height="4" fill="#f4ffd4"/>
+          <rect x="100" y="60" width="22" height="18" fill="#fffce4" opacity=".12"/>
+          <rect x="116" y="80" width="6" height="6" fill="#f4ffd4"/>
+          <rect x="122" y="82" width="2" height="2" fill="#f4ffd4"/>
+        </svg>
+        <img class="media" id="media-mochi" alt="" />
+        <label class="upload-btn" title="이미지/영상">+<input type="file" accept="image/*,video/*" data-room="mochi"/></label>
+      </div>
+      <div class="footer">
+        <div class="who"><span class="av">모</span>모치</div>
+        <div class="st"><span class="dot away"></span>SLEEPING</div>
+        <div class="timer">41:23</div>
+      </div>
+    </section>
+
+    <!-- ROOM 2 · JUNO -->
+    <section class="room" data-room="juno">
+      <div class="tb">
+        <div class="name">_ JUNO'S ROOM</div>
+        <div class="ctrls"><button title="최소화">_</button><button title="닫기">✕</button></div>
+      </div>
+      <div class="scene">
+        <svg class="pix" viewBox="0 0 200 140" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="80" fill="#46464a"/>
+          <rect y="80" width="200" height="60" fill="#252528"/>
+          <rect y="78" width="200" height="2" fill="#0c0c12"/>
+          <rect x="8" y="10" width="86" height="58" fill="#1c1c20"/>
+          <rect x="8" y="10" width="86" height="2" fill="#f4ffd4"/>
+          <rect x="8" y="66" width="86" height="2" fill="#f4ffd4"/>
+          <rect x="8" y="10" width="2" height="58" fill="#f4ffd4"/>
+          <rect x="92" y="10" width="2" height="58" fill="#f4ffd4"/>
+          <rect x="50" y="10" width="2" height="58" fill="#f4ffd4"/>
+          <rect x="8" y="38" width="86" height="2" fill="#f4ffd4"/>
+          <rect x="20" y="18" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="36" y="20" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="62" y="16" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="80" y="22" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="22" y="44" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="74" y="48" width="2" height="2" fill="#f4ffd4"/>
+          <rect x="10" y="58" width="84" height="8" fill="#0e0e14"/>
+          <rect x="14" y="50" width="6" height="8" fill="#0e0e14"/>
+          <rect x="26" y="46" width="6" height="12" fill="#0e0e14"/>
+          <rect x="38" y="52" width="10" height="6" fill="#0e0e14"/>
+          <rect x="56" y="48" width="6" height="10" fill="#0e0e14"/>
+          <rect x="68" y="44" width="6" height="14" fill="#0e0e14"/>
+          <rect x="80" y="50" width="10" height="8" fill="#0e0e14"/>
+          <rect x="16" y="54" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="28" y="50" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="40" y="54" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="58" y="52" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="70" y="48" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="82" y="54" width="2" height="2" fill="#a8d4e8"/>
+          <rect x="100" y="20" width="32" height="14" fill="#0c0c12"/>
+          <rect x="102" y="22" width="28" height="10" fill="#a8d4e8"/>
+          <g fill="#1c1c20">
+            <rect x="105" y="24" width="2" height="6"/><rect x="108" y="24" width="2" height="6"/>
+            <rect x="113" y="27" width="2" height="2"/>
+            <rect x="118" y="24" width="2" height="6"/><rect x="121" y="24" width="2" height="6"/>
+            <rect x="126" y="24" width="2" height="6"/>
+          </g>
+          <rect x="60" y="100" width="130" height="4" fill="#a0a888"/>
+          <rect x="64" y="104" width="4" height="20" fill="#a0a888"/>
+          <rect x="180" y="104" width="4" height="20" fill="#a0a888"/>
+          <rect x="150" y="68" width="34" height="28" fill="#1c1c20"/>
+          <rect x="153" y="71" width="28" height="22" fill="#a8d4e8"/>
+          <rect x="166" y="96" width="2" height="4" fill="#1c1c20"/>
+          <rect x="160" y="100" width="14" height="2" fill="#1c1c20"/>
+          <g fill="#1c1c20">
+            <rect x="156" y="74" width="20" height="2"/>
+            <rect x="156" y="78" width="14" height="2"/>
+            <rect x="156" y="82" width="22" height="2"/>
+            <rect x="156" y="86" width="10" height="2"/>
+            <rect x="156" y="90" width="16" height="2"/>
+          </g>
+          <rect x="100" y="80" width="40" height="22" fill="#a0a888"/>
+          <rect x="106" y="74" width="28" height="8" fill="#a0a888"/>
+          <rect x="108" y="68" width="24" height="6" fill="#a0a888"/>
+          <rect x="106" y="68" width="2" height="6" fill="#8e8e94"/>
+          <rect x="132" y="68" width="2" height="6" fill="#8e8e94"/>
+          <rect x="108" y="64" width="24" height="4" fill="#a0c870"/>
+          <rect x="118" y="62" width="4" height="2" fill="#a8d4e8"/>
+          <rect x="78" y="90" width="14" height="3" fill="#1c1c20"/>
+          <rect x="84" y="78" width="2" height="14" fill="#1c1c20"/>
+          <rect x="76" y="76" width="14" height="4" fill="#fffce4"/>
+          <rect x="74" y="74" width="18" height="22" fill="#fffce4" opacity=".10"/>
+          <rect x="100" y="98" width="22" height="3" fill="#a0c870"/>
+          <rect x="100" y="101" width="22" height="3" fill="#a0a888"/>
+          <rect x="100" y="104" width="22" height="3" fill="#f4ffd4"/>
+          <rect x="142" y="98" width="6" height="6" fill="#a0c870"/>
+          <rect x="148" y="100" width="2" height="2" fill="#a0c870"/>
+        </svg>
+        <img class="media" id="media-juno" alt="" />
+        <label class="upload-btn" title="이미지/영상">+<input type="file" accept="image/*,video/*" data-room="juno"/></label>
+      </div>
+      <div class="footer">
+        <div class="who"><span class="av">주</span>주노</div>
+        <div class="st"><span class="dot on"></span>READING</div>
+        <div class="timer">CH. 7</div>
+      </div>
+    </section>
+
+    <!-- ROOM 3 · PIP -->
+    <section class="room" data-room="pip">
+      <div class="tb">
+        <div class="name">_ PIP'S ROOM</div>
+        <div class="ctrls"><button title="최소화">_</button><button title="닫기">✕</button></div>
+      </div>
+      <div class="scene">
+        <svg class="pix" viewBox="0 0 200 140" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="80" fill="#54545a"/>
+          <rect y="80" width="200" height="60" fill="#2e2e32"/>
+          <rect y="78" width="200" height="2" fill="#0c0c12"/>
+          <rect x="14" y="14" width="48" height="50" fill="#1c1c20"/>
+          <rect x="14" y="14" width="48" height="2" fill="#f4ffd4"/>
+          <rect x="14" y="62" width="48" height="2" fill="#f4ffd4"/>
+          <rect x="14" y="14" width="2" height="50" fill="#f4ffd4"/>
+          <rect x="60" y="14" width="2" height="50" fill="#f4ffd4"/>
+          <rect x="36" y="14" width="2" height="50" fill="#f4ffd4"/>
+          <rect x="14" y="38" width="48" height="2" fill="#f4ffd4"/>
+          <g fill="#a8d4e8">
+            <rect x="20" y="20" width="1" height="3"/>
+            <rect x="28" y="24" width="1" height="3"/>
+            <rect x="42" y="22" width="1" height="3"/>
+            <rect x="50" y="28" width="1" height="3"/>
+            <rect x="22" y="44" width="1" height="3"/>
+            <rect x="32" y="48" width="1" height="3"/>
+            <rect x="46" y="50" width="1" height="3"/>
+            <rect x="56" y="44" width="1" height="3"/>
+          </g>
+          <g fill="#f4ffd4">
+            <rect x="76" y="14" width="2" height="2"/>
+            <rect x="92" y="18" width="2" height="2"/>
+            <rect x="108" y="14" width="2" height="2"/>
+            <rect x="124" y="18" width="2" height="2"/>
+            <rect x="140" y="14" width="2" height="2"/>
+            <rect x="156" y="18" width="2" height="2"/>
+            <rect x="172" y="14" width="2" height="2"/>
+          </g>
+          <g fill="#8e8e94">
+            <rect x="74" y="16" width="18" height="1"/>
+            <rect x="92" y="17" width="18" height="1"/>
+            <rect x="108" y="16" width="18" height="1"/>
+            <rect x="124" y="17" width="18" height="1"/>
+            <rect x="140" y="16" width="18" height="1"/>
+            <rect x="156" y="17" width="18" height="1"/>
+          </g>
+          <rect x="174" y="56" width="14" height="14" fill="#36363c"/>
+          <rect x="170" y="44" width="4" height="14" fill="#a0c870"/>
+          <rect x="186" y="42" width="4" height="16" fill="#a0c870"/>
+          <rect x="178" y="38" width="4" height="20" fill="#a8d4e8"/>
+          <rect x="60" y="100" width="80" height="4" fill="#a0a888"/>
+          <rect x="64" y="104" width="4" height="14" fill="#8e8e94"/>
+          <rect x="132" y="104" width="4" height="14" fill="#8e8e94"/>
+          <rect x="74" y="96" width="40" height="6" fill="#fffce4"/>
+          <rect x="74" y="96" width="40" height="2" fill="#1c1c20"/>
+          <g fill="#1c1c20">
+            <rect x="78" y="99" width="16" height="1"/>
+            <rect x="98" y="99" width="10" height="1"/>
+            <rect x="78" y="101" width="20" height="1"/>
+          </g>
+          <rect x="106" y="100" width="10" height="2" fill="#a0c870"/>
+          <rect x="116" y="100" width="2" height="2" fill="#1c1c20"/>
+          <rect x="120" y="96" width="6" height="6" fill="#a0a888"/>
+          <rect x="126" y="98" width="2" height="2" fill="#a0a888"/>
+          <ellipse cx="44" cy="124" rx="22" ry="3" fill="#1c1c20"/>
+          <rect x="22" y="118" width="44" height="6" fill="#a0c870"/>
+          <rect x="26" y="112" width="8" height="6" fill="#a0a888"/>
+          <rect x="54" y="112" width="8" height="6" fill="#a0a888"/>
+          <rect x="32" y="98" width="24" height="14" fill="#a0a888"/>
+          <rect x="36" y="100" width="16" height="10" fill="#c8d09a"/>
+          <rect x="32" y="86" width="24" height="14" fill="#a0a888"/>
+          <rect x="30" y="80" width="6" height="8" fill="#a0a888"/>
+          <rect x="52" y="80" width="6" height="8" fill="#a0a888"/>
+          <rect x="32" y="80" width="2" height="4" fill="#1c1c20"/>
+          <rect x="54" y="80" width="2" height="4" fill="#1c1c20"/>
+          <rect x="34" y="92" width="20" height="6" fill="#c8d09a"/>
+          <rect x="38" y="90" width="2" height="2" fill="#1c1c20"/>
+          <rect x="48" y="90" width="2" height="2" fill="#1c1c20"/>
+          <rect x="42" y="94" width="4" height="2" fill="#1c1c20"/>
+          <rect x="32" y="104" width="24" height="3" fill="#f4ffd4"/>
+        </svg>
+        <img class="media" id="media-pip" alt="" />
+        <label class="upload-btn" title="이미지/영상">+<input type="file" accept="image/*,video/*" data-room="pip"/></label>
+      </div>
+      <div class="footer">
+        <div class="who"><span class="av">핍</span>핍</div>
+        <div class="st"><span class="dot on"></span>DOODLING</div>
+        <div class="timer">잉크와 비</div>
+      </div>
+    </section>
+
+    <!-- ROOM 4 · YOU (camera) -->
+    <section class="room you" data-room="you">
+      <div class="tb">
+        <div class="name">_ YOU'S ROOM</div>
+        <div class="ctrls"><button title="최소화">_</button><button title="닫기">✕</button></div>
+      </div>
+      <div class="scene">
+        <div class="cam-wrap" id="camWrap">
+          <video id="youVideo" autoplay playsinline muted></video>
+          <div class="rec" id="recBadge"><span class="d"></span>LIVE</div>
+          <div class="cam-prompt" id="camPrompt">
+            <div class="nosig">NO SIGNAL</div>
+            <div class="sub">창문이 어두워요.<br/>카메라를 켜면 흑백 CRT 필터로 함께 송출됩니다.</div>
+            <button class="btn primary" id="enableCam" type="button">
+              <svg viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#2c4a14" d="M0 1h11v1H0zM0 8h11v1H0zM0 1h1v8H0zM10 1h1v8h-1zM2 3h7v4H2zM3 0h1v1H3zM7 0h1v1H7z"/></svg>
+              창문 열기
+            </button>
+          </div>
+          <div class="cam-error" id="camError"></div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="who"><span class="av">나</span>나</div>
+        <div class="st" id="youStatus"><span class="dot"></span>WINDOW DARK</div>
+        <div class="timer" id="youTimer">STANDBY</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- THEME TOGGLE ROW -->
+  <div class="theme-row">
+    <span class="lbl">COLOR MODE</span>
+    <button class="tbtn lime on" data-theme="lime" title="라임"></button>
+    <button class="tbtn pink" data-theme="pink" title="핑크"></button>
+    <button class="tbtn yellow" data-theme="yellow" title="노랑"></button>
+    <button class="tbtn gray" data-theme="gray" title="회색"></button>
+    <button class="tbtn eco" data-theme="eco" title="에코"></button>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <footer class="bottombar">
+    <div class="now">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <b>NOW PLAYING</b> · <i>젖은 보도 위 달빛</i> · <span style="font-family:'Galmuri9',monospace;font-size:10px">/늦은밤/새벽두시</span>
+    </div>
+    <div class="controls">
+      <button class="btn" title="음소거">
+        <svg viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#2c4a14" d="M3 1h2v1H3zM2 2h1v1H2zM1 3h1v3H1zM2 6h1v1H2zM3 7h2v1H3zM5 0h1v9H5zM7 2h1v1H7zM7 6h1v1H7zM8 3h1v3H8zM9 1h1v1H9zM9 7h1v1H9zM10 2h1v5h-1z"/></svg>
+        소곤소곤
+      </button>
+      <button class="btn" title="친구">
+        <svg viewBox="0 0 12 9" shape-rendering="crispEdges"><path fill="#2c4a14" d="M3 0h2v1H3zM8 1h2v1H8zM2 1h4v1H2zM7 2h4v1H7zM3 2h2v2H3zM8 3h2v2H8zM2 4h4v1H2zM7 5h4v1H7zM1 5h6v1H1zM0 6h8v3H0zM6 6h6v3H6z"/></svg>
+        4명 함께
+      </button>
+      <button class="btn primary" id="camToggle" title="카메라">
+        <svg viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#2c4a14" d="M0 1h11v1H0zM0 8h11v1H0zM0 1h1v8H0zM10 1h1v8h-1zM2 3h7v4H2zM3 0h1v1H3zM7 0h1v1H7z"/></svg>
+        <span id="camToggleLabel">창문 열기</span>
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // clock
+  const clk=document.getElementById('clock');
+  const days=['일','월','화','수','목','금','토'];
+  function tick(){
+    const d=new Date();
+    clk.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${days[d.getDay()]}`;
+  }
+  tick();setInterval(tick,30000);
+
+  // active room highlight
+  document.querySelectorAll('.room').forEach(r=>{
+    r.addEventListener('click',()=>{
+      document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));
+      r.classList.add('active');
+    });
+  });
+
+  // ===== THEME TOGGLE =====
+  const body=document.body;
+  document.querySelectorAll('.tbtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=b.dataset.theme;
+      body.className='theme-'+t;
+      document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+
+  // ===== FILE UPLOAD (image/video into any room scene) =====
+  document.querySelectorAll('.upload-btn input').forEach(inp=>{
+    inp.addEventListener('change',(e)=>{
+      const f=e.target.files[0]; if(!f) return;
+      const room=inp.dataset.room;
+      const media=document.getElementById('media-'+room);
+      const svg=inp.closest('.scene').querySelector('svg.pix');
+      const url=URL.createObjectURL(f);
+      media.src=url;
+      media.classList.add('show');
+      if(svg) svg.style.display='none';
+      // if video, auto-play muted loop
+      if(f.type.startsWith('video/')){
+        media.loop=true; media.muted=true; media.play().catch(()=>{});
+      }
+    });
+  });
+
+  // ===== CAMERA =====
+  const wrap=document.getElementById('camWrap');
+  const video=document.getElementById('youVideo');
+  const enableBtn=document.getElementById('enableCam');
+  const camToggle=document.getElementById('camToggle');
+  const camLabel=document.getElementById('camToggleLabel');
+  const errEl=document.getElementById('camError');
+  const stEl=document.getElementById('youStatus');
+  const tmEl=document.getElementById('youTimer');
+  let stream=null,live=false,t0=0,timer=null;
+
+  function setStatus(text,kind){
+    const cls = kind==='on'?'on':kind==='away'?'away':'';
+    stEl.innerHTML = `<span class="dot ${cls}"></span>${text}`;
+  }
+  function showErr(msg){
+    errEl.textContent=msg;errEl.classList.add('show');
+    setTimeout(()=>errEl.classList.remove('show'),3500);
+  }
+  function startTimer(){
+    t0=Date.now();
+    if(timer) clearInterval(timer);
+    timer=setInterval(()=>{
+      const s=Math.floor((Date.now()-t0)/1000);
+      const mm=String(Math.floor(s/60)).padStart(2,'0');
+      const ss=String(s%60).padStart(2,'0');
+      tmEl.textContent=`${mm}:${ss}`;
+    },1000);
+  }
+  async function start(){
+    if(live) return;
+    if(!navigator.mediaDevices?.getUserMedia){ showErr('이 브라우저에서는 카메라를 사용할 수 없어요'); return; }
+    camLabel.textContent='여는 중…';
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
+      video.srcObject=stream; await video.play().catch(()=>{});
+      wrap.classList.add('live');
+      live=true;
+      camLabel.textContent='창문 닫기';
+      setStatus('ON · LIVE','on');
+      tmEl.textContent='00:00';
+      startTimer();
+    }catch(err){
+      camLabel.textContent='창문 열기';
+      let m='카메라에 닿을 수 없었어요';
+      if(err?.name==='NotAllowedError') m='권한이 없어요 · 창문이 닫혀 있네요';
+      else if(err?.name==='NotFoundError') m='가까이에 카메라가 없어요';
+      showErr(m);
+    }
+  }
+  function stop(){
+    if(stream) stream.getTracks().forEach(t=>t.stop());
+    stream=null; video.srcObject=null;
+    wrap.classList.remove('live');
+    live=false;
+    camLabel.textContent='창문 열기';
+    if(timer){clearInterval(timer);timer=null}
+    setStatus('WINDOW DARK','');
+    tmEl.textContent='STANDBY';
+  }
+  enableBtn.addEventListener('click',(e)=>{e.stopPropagation();start();});
+  camToggle.addEventListener('click',()=> live?stop():start());
+  window.addEventListener('pagehide',stop);
+})();
+</script>
+
+</body>
+</html>
